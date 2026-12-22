@@ -38,6 +38,7 @@ const importProductRowSchema = z
     brand: z.string().trim().max(80).optional().nullable(),
     description: z.string().trim().max(1000).optional().nullable(),
     pricePaise: z.number().int().nonnegative(),
+    comparePaise: z.number().int().nonnegative().optional().nullable(),
     stockQty: z.number().int().nonnegative().default(0),
     unitLabel: z.string().trim().min(1).max(30).default('each'),
     imageUrl: z.string().url().max(500).optional().nullable(),
@@ -48,6 +49,7 @@ const importProductRowSchema = z
 
 const importProductsSchema = z
   .object({
+    mode: z.enum(['create', 'upsert']).default('create'),
     rows: z.array(importProductRowSchema).min(1).max(500),
   })
   .strict()
@@ -306,17 +308,19 @@ export class AdminController {
   async importProducts(@CurrentUser() actor: AuthUser, @Body() body: unknown) {
     const parsed = importProductsSchema.safeParse(body);
     if (!parsed.success) throw new BadRequestException(parsed.error.flatten());
-    const skus = parsed.data.rows.map((r) => r.sku);
+    const { mode, rows } = parsed.data;
+    const skus = rows.map((r) => r.sku);
     const existingProducts = await this.prisma.product.findMany({
       where: { sku: { in: skus } },
-      select: { sku: true },
+      select: { id: true, sku: true },
     });
-    if (existingProducts.length > 0) {
+    const existingBySku = new Map(existingProducts.map((p) => [p.sku.toLowerCase(), p]));
+    if (mode === 'create' && existingProducts.length > 0) {
       throw new ConflictException(
         `Duplicate SKUs already exist: ${existingProducts.map((p) => p.sku).join(', ')}`,
       );
     }
-    const categorySlugs = [...new Set(parsed.data.rows.map((r) => r.categorySlug))];
+    const categorySlugs = [...new Set(rows.map((r) => r.categorySlug))];
     const categories = await this.prisma.category.findMany({
       where: { slug: { in: categorySlugs }, isActive: true },
       select: { id: true, slug: true },
@@ -330,11 +334,35 @@ export class AdminController {
     }
     return this.prisma.$transaction(async (tx) => {
       const created: Array<{ id: string; sku: string; name: string }> = [];
-      for (const row of parsed.data.rows) {
+      let createdCount = 0;
+      let updatedCount = 0;
+      for (const row of rows) {
+        const existing = existingBySku.get(row.sku.toLowerCase());
         const slug = `${row.name
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/(^-|-$)/g, '')}-${row.sku.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+        if (existing) {
+          const updated = await tx.product.update({
+            where: { id: existing.id },
+            data: {
+              categoryId: categoryMap.get(row.categorySlug)!,
+              name: row.name,
+              pricePaise: row.pricePaise,
+              ...(row.comparePaise !== undefined ? { comparePaise: row.comparePaise } : {}),
+              unitLabel: row.unitLabel,
+              isActive: row.isActive,
+              lowStockAt: row.lowStockAt,
+              ...(row.brand !== undefined ? { brand: row.brand } : {}),
+              ...(row.description !== undefined ? { description: row.description } : {}),
+              ...(row.imageUrl !== undefined ? { imageUrl: row.imageUrl } : {}),
+            },
+            select: { id: true, sku: true, name: true },
+          });
+          updatedCount++;
+          created.push(updated);
+          continue;
+        }
         const product = await tx.product.create({
           data: {
             categoryId: categoryMap.get(row.categorySlug)!,
@@ -342,6 +370,7 @@ export class AdminController {
             sku: row.sku,
             slug,
             pricePaise: row.pricePaise,
+            ...(row.comparePaise !== undefined ? { comparePaise: row.comparePaise } : {}),
             stockQty: row.stockQty,
             unitLabel: row.unitLabel,
             isActive: row.isActive,
@@ -362,6 +391,7 @@ export class AdminController {
             },
           });
         }
+        createdCount++;
         created.push(product);
       }
       await tx.auditLog.create({
@@ -369,10 +399,10 @@ export class AdminController {
           actorId: actor.sub,
           action: 'PRODUCTS_IMPORTED',
           entityType: 'Product',
-          details: { count: created.length },
+          details: { count: created.length, createdCount, updatedCount, mode },
         },
       });
-      return { importedCount: created.length, products: created };
+      return { importedCount: created.length, createdCount, updatedCount, products: created };
     });
   }
   @Get('categories') categories() {

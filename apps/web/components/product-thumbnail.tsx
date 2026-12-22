@@ -38,6 +38,8 @@ export function ProductThumbnail({
       <img
         src={resolvedUrl}
         alt={altText}
+        loading="lazy"
+        decoding="async"
         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
         onError={() => setFailed(true)}
       />

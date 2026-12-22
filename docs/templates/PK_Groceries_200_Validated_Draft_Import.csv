@@ -1,0 +1,201 @@
+name,sku,categorySlug,brand,description,pricePaise,stockQty,unitLabel,imageUrl,isActive,lowStockAt,isDemo
+Whole Wheat Atta,PKG-0001,atta-rice-flours,Generic,Whole Wheat Atta. Quality grocery product for everyday household use.,4800,0,1 kg,,false,5,false
+Chakki Fresh Atta,PKG-0002,atta-rice-flours,Generic,Chakki Fresh Atta. Quality grocery product for everyday household use.,5200,0,1 kg,,false,5,false
+Multigrain Atta,PKG-0003,atta-rice-flours,Generic,Multigrain Atta. Quality grocery product for everyday household use.,7500,0,1 kg,,false,5,false
+Maida,PKG-0004,atta-rice-flours,Generic,Maida. Quality grocery product for everyday household use.,4200,0,1 kg,,false,5,false
+Besan,PKG-0005,atta-rice-flours,Generic,Besan. Quality grocery product for everyday household use.,9000,0,1 kg,,false,5,false
+Sooji / Rava,PKG-0006,atta-rice-flours,Generic,Sooji / Rava. Quality grocery product for everyday household use.,4800,0,1 kg,,false,5,false
+Rice Flour,PKG-0007,atta-rice-flours,Generic,Rice Flour. Quality grocery product for everyday household use.,5500,0,1 kg,,false,5,false
+Corn Flour,PKG-0008,atta-rice-flours,Generic,Corn Flour. Quality grocery product for everyday household use.,6500,0,1 kg,,false,5,false
+Makki Atta,PKG-0009,atta-rice-flours,Generic,Makki Atta. Quality grocery product for everyday household use.,4800,0,1 kg,,false,5,false
+Ragi Flour,PKG-0010,atta-rice-flours,Generic,Ragi Flour. Quality grocery product for everyday household use.,8500,0,1 kg,,false,5,false
+Jowar Flour,PKG-0011,atta-rice-flours,Generic,Jowar Flour. Quality grocery product for everyday household use.,7500,0,1 kg,,false,5,false
+Bajra Flour,PKG-0012,atta-rice-flours,Generic,Bajra Flour. Quality grocery product for everyday household use.,7000,0,1 kg,,false,5,false
+Idli Rice,PKG-0013,atta-rice-flours,Generic,Idli Rice. Quality grocery product for everyday household use.,6500,0,1 kg,,false,5,false
+Basmati Rice,PKG-0014,atta-rice-flours,Generic,Basmati Rice. Quality grocery product for everyday household use.,15000,0,1 kg,,false,5,false
+Regular Sona Masoori Rice,PKG-0015,atta-rice-flours,Generic,Regular Sona Masoori Rice. Quality grocery product for everyday household use.,6500,0,1 kg,,false,5,false
+Kolam Rice,PKG-0016,atta-rice-flours,Generic,Kolam Rice. Quality grocery product for everyday household use.,7500,0,1 kg,,false,5,false
+Gobindobhog Rice,PKG-0017,atta-rice-flours,Generic,Gobindobhog Rice. Quality grocery product for everyday household use.,12000,0,1 kg,,false,5,false
+Brown Rice,PKG-0018,atta-rice-flours,Generic,Brown Rice. Quality grocery product for everyday household use.,11000,0,1 kg,,false,5,false
+Poha Thick,PKG-0019,atta-rice-flours,Generic,Poha Thick. Quality grocery product for everyday household use.,5500,0,1 kg,,false,5,false
+Poha Thin,PKG-0020,atta-rice-flours,Generic,Poha Thin. Quality grocery product for everyday household use.,5500,0,1 kg,,false,5,false
+Dalia,PKG-0021,atta-rice-flours,Generic,Dalia. Quality grocery product for everyday household use.,5500,0,1 kg,,false,5,false
+Sabudana,PKG-0022,atta-rice-flours,Generic,Sabudana. Quality grocery product for everyday household use.,8500,0,1 kg,,false,5,false
+Vermicelli,PKG-0023,atta-rice-flours,Generic,Vermicelli. Quality grocery product for everyday household use.,4500,0,1 kg,,false,5,false
+Wheat Bran,PKG-0024,atta-rice-flours,Generic,Wheat Bran. Quality grocery product for everyday household use.,6500,0,1 kg,,false,5,false
+Oats Flour,PKG-0025,atta-rice-flours,Generic,Oats Flour. Quality grocery product for everyday household use.,9500,0,1 kg,,false,5,false
+Rajgira Flour,PKG-0026,atta-rice-flours,Generic,Rajgira Flour. Quality grocery product for everyday household use.,11000,0,1 kg,,false,5,false
+Buckwheat Flour,PKG-0027,atta-rice-flours,Generic,Buckwheat Flour. Quality grocery product for everyday household use.,12000,0,1 kg,,false,5,false
+Amaranth Seeds,PKG-0028,atta-rice-flours,Generic,Amaranth Seeds. Quality grocery product for everyday household use.,18000,0,1 kg,,false,5,false
+Quinoa,PKG-0029,atta-rice-flours,Generic,Quinoa. Quality grocery product for everyday household use.,26000,0,1 kg,,false,5,false
+Millet Mix,PKG-0030,atta-rice-flours,Generic,Millet Mix. Quality grocery product for everyday household use.,14000,0,1 kg,,false,5,false
+Toor Dal,PKG-0031,pulses-lentils,Generic,Toor Dal. Quality grocery product for everyday household use.,16500,0,1 kg,,false,5,false
+Moong Dal Dhuli,PKG-0032,pulses-lentils,Generic,Moong Dal Dhuli. Quality grocery product for everyday household use.,12500,0,1 kg,,false,5,false
+Moong Dal Chilka,PKG-0033,pulses-lentils,Generic,Moong Dal Chilka. Quality grocery product for everyday household use.,11500,0,1 kg,,false,5,false
+Whole Green Moong,PKG-0034,pulses-lentils,Generic,Whole Green Moong. Quality grocery product for everyday household use.,11000,0,1 kg,,false,5,false
+Masoor Dal,PKG-0035,pulses-lentils,Generic,Masoor Dal. Quality grocery product for everyday household use.,10500,0,1 kg,,false,5,false
+Whole Masoor,PKG-0036,pulses-lentils,Generic,Whole Masoor. Quality grocery product for everyday household use.,9500,0,1 kg,,false,5,false
+Urad Dal Dhuli,PKG-0037,pulses-lentils,Generic,Urad Dal Dhuli. Quality grocery product for everyday household use.,14500,0,1 kg,,false,5,false
+Urad Dal Chilka,PKG-0038,pulses-lentils,Generic,Urad Dal Chilka. Quality grocery product for everyday household use.,12500,0,1 kg,,false,5,false
+Whole Urad,PKG-0039,pulses-lentils,Generic,Whole Urad. Quality grocery product for everyday household use.,12000,0,1 kg,,false,5,false
+Chana Dal,PKG-0040,pulses-lentils,Generic,Chana Dal. Quality grocery product for everyday household use.,9500,0,1 kg,,false,5,false
+Kabuli Chana,PKG-0041,pulses-lentils,Generic,Kabuli Chana. Quality grocery product for everyday household use.,15000,0,1 kg,,false,5,false
+Kala Chana,PKG-0042,pulses-lentils,Generic,Kala Chana. Quality grocery product for everyday household use.,9000,0,1 kg,,false,5,false
+Rajma Red,PKG-0043,pulses-lentils,Generic,Rajma Red. Quality grocery product for everyday household use.,15000,0,1 kg,,false,5,false
+Rajma Chitra,PKG-0044,pulses-lentils,Generic,Rajma Chitra. Quality grocery product for everyday household use.,16500,0,1 kg,,false,5,false
+Lobia,PKG-0045,pulses-lentils,Generic,Lobia. Quality grocery product for everyday household use.,13000,0,1 kg,,false,5,false
+Matar White,PKG-0046,pulses-lentils,Generic,Matar White. Quality grocery product for everyday household use.,9000,0,1 kg,,false,5,false
+Matar Green Dry,PKG-0047,pulses-lentils,Generic,Matar Green Dry. Quality grocery product for everyday household use.,9500,0,1 kg,,false,5,false
+Kulthi Dal,PKG-0048,pulses-lentils,Generic,Kulthi Dal. Quality grocery product for everyday household use.,11000,0,1 kg,,false,5,false
+Arhar Dal Premium,PKG-0049,pulses-lentils,Generic,Arhar Dal Premium. Quality grocery product for everyday household use.,18000,0,1 kg,,false,5,false
+Mixed Dal,PKG-0050,pulses-lentils,Generic,Mixed Dal. Quality grocery product for everyday household use.,13000,0,1 kg,,false,5,false
+Panchmel Dal,PKG-0051,pulses-lentils,Generic,Panchmel Dal. Quality grocery product for everyday household use.,14000,0,1 kg,,false,5,false
+Soybean,PKG-0052,pulses-lentils,Generic,Soybean. Quality grocery product for everyday household use.,10000,0,1 kg,,false,5,false
+Black Gram,PKG-0053,pulses-lentils,Generic,Black Gram. Quality grocery product for everyday household use.,12000,0,1 kg,,false,5,false
+Horse Gram,PKG-0054,pulses-lentils,Generic,Horse Gram. Quality grocery product for everyday household use.,11000,0,1 kg,,false,5,false
+Split Peas,PKG-0055,pulses-lentils,Generic,Split Peas. Quality grocery product for everyday household use.,9500,0,1 kg,,false,5,false
+Refined Sunflower Oil,PKG-0056,cooking-oils-ghee,Generic,Refined Sunflower Oil. Quality grocery product for everyday household use.,14500,0,1 L,,false,5,false
+Mustard Oil,PKG-0057,cooking-oils-ghee,Generic,Mustard Oil. Quality grocery product for everyday household use.,16500,0,1 L,,false,5,false
+Soybean Oil,PKG-0058,cooking-oils-ghee,Generic,Soybean Oil. Quality grocery product for everyday household use.,13500,0,1 L,,false,5,false
+Groundnut Oil,PKG-0059,cooking-oils-ghee,Generic,Groundnut Oil. Quality grocery product for everyday household use.,19000,0,1 L,,false,5,false
+Rice Bran Oil,PKG-0060,cooking-oils-ghee,Generic,Rice Bran Oil. Quality grocery product for everyday household use.,15500,0,1 L,,false,5,false
+Olive Oil Extra Light,PKG-0061,cooking-oils-ghee,Generic,Olive Oil Extra Light. Quality grocery product for everyday household use.,52000,0,1 L,,false,5,false
+Olive Oil Extra Virgin,PKG-0062,cooking-oils-ghee,Generic,Olive Oil Extra Virgin. Quality grocery product for everyday household use.,75000,0,1 L,,false,5,false
+Coconut Oil Edible,PKG-0063,cooking-oils-ghee,Generic,Coconut Oil Edible. Quality grocery product for everyday household use.,26000,0,1 L,,false,5,false
+Sesame Oil,PKG-0064,cooking-oils-ghee,Generic,Sesame Oil. Quality grocery product for everyday household use.,28000,0,1 L,,false,5,false
+Cottonseed Oil,PKG-0065,cooking-oils-ghee,Generic,Cottonseed Oil. Quality grocery product for everyday household use.,14500,0,1 L,,false,5,false
+Vanaspati,PKG-0066,cooking-oils-ghee,Generic,Vanaspati. Quality grocery product for everyday household use.,12000,0,1 L,,false,5,false
+Desi Cow Ghee,PKG-0067,cooking-oils-ghee,Generic,Desi Cow Ghee. Quality grocery product for everyday household use.,65000,0,1 L,,false,5,false
+Pure Ghee,PKG-0068,cooking-oils-ghee,Generic,Pure Ghee. Quality grocery product for everyday household use.,58000,0,1 L,,false,5,false
+Buffalo Ghee,PKG-0069,cooking-oils-ghee,Generic,Buffalo Ghee. Quality grocery product for everyday household use.,62000,0,1 L,,false,5,false
+Filtered Groundnut Oil,PKG-0070,cooking-oils-ghee,Generic,Filtered Groundnut Oil. Quality grocery product for everyday household use.,22000,0,1 L,,false,5,false
+Turmeric Powder,PKG-0071,spices-masalas,Generic,Turmeric Powder. Quality grocery product for everyday household use.,3500,0,100 g,,false,5,false
+Red Chilli Powder,PKG-0072,spices-masalas,Generic,Red Chilli Powder. Quality grocery product for everyday household use.,4500,0,100 g,,false,5,false
+Kashmiri Chilli Powder,PKG-0073,spices-masalas,Generic,Kashmiri Chilli Powder. Quality grocery product for everyday household use.,6500,0,100 g,,false,5,false
+Coriander Powder,PKG-0074,spices-masalas,Generic,Coriander Powder. Quality grocery product for everyday household use.,3500,0,100 g,,false,5,false
+Cumin Seeds,PKG-0075,spices-masalas,Generic,Cumin Seeds. Quality grocery product for everyday household use.,5500,0,100 g,,false,5,false
+Cumin Powder,PKG-0076,spices-masalas,Generic,Cumin Powder. Quality grocery product for everyday household use.,6000,0,100 g,,false,5,false
+Mustard Seeds,PKG-0077,spices-masalas,Generic,Mustard Seeds. Quality grocery product for everyday household use.,2500,0,100 g,,false,5,false
+Black Mustard Seeds,PKG-0078,spices-masalas,Generic,Black Mustard Seeds. Quality grocery product for everyday household use.,3000,0,100 g,,false,5,false
+Fennel Seeds,PKG-0079,spices-masalas,Generic,Fennel Seeds. Quality grocery product for everyday household use.,4500,0,100 g,,false,5,false
+Fenugreek Seeds,PKG-0080,spices-masalas,Generic,Fenugreek Seeds. Quality grocery product for everyday household use.,2500,0,100 g,,false,5,false
+Ajwain,PKG-0081,spices-masalas,Generic,Ajwain. Quality grocery product for everyday household use.,3000,0,100 g,,false,5,false
+Black Pepper Whole,PKG-0082,spices-masalas,Generic,Black Pepper Whole. Quality grocery product for everyday household use.,11000,0,100 g,,false,5,false
+Black Pepper Powder,PKG-0083,spices-masalas,Generic,Black Pepper Powder. Quality grocery product for everyday household use.,12000,0,100 g,,false,5,false
+Cardamom Green,PKG-0084,spices-masalas,Generic,Cardamom Green. Quality grocery product for everyday household use.,18000,0,100 g,,false,5,false
+Cloves,PKG-0085,spices-masalas,Generic,Cloves. Quality grocery product for everyday household use.,9500,0,100 g,,false,5,false
+Cinnamon Sticks,PKG-0086,spices-masalas,Generic,Cinnamon Sticks. Quality grocery product for everyday household use.,5500,0,100 g,,false,5,false
+Bay Leaf,PKG-0087,spices-masalas,Generic,Bay Leaf. Quality grocery product for everyday household use.,2000,0,100 g,,false,5,false
+Dry Mango Powder,PKG-0088,spices-masalas,Generic,Dry Mango Powder. Quality grocery product for everyday household use.,3500,0,100 g,,false,5,false
+Hing,PKG-0089,spices-masalas,Generic,Hing. Quality grocery product for everyday household use.,9000,0,100 g,,false,5,false
+Garam Masala,PKG-0090,spices-masalas,Generic,Garam Masala. Quality grocery product for everyday household use.,5500,0,100 g,,false,5,false
+Chole Masala,PKG-0091,spices-masalas,Generic,Chole Masala. Quality grocery product for everyday household use.,4500,0,100 g,,false,5,false
+Pav Bhaji Masala,PKG-0092,spices-masalas,Generic,Pav Bhaji Masala. Quality grocery product for everyday household use.,4500,0,100 g,,false,5,false
+Kitchen King Masala,PKG-0093,spices-masalas,Generic,Kitchen King Masala. Quality grocery product for everyday household use.,5000,0,100 g,,false,5,false
+Biryani Masala,PKG-0094,spices-masalas,Generic,Biryani Masala. Quality grocery product for everyday household use.,5500,0,100 g,,false,5,false
+Sambar Masala,PKG-0095,spices-masalas,Generic,Sambar Masala. Quality grocery product for everyday household use.,4500,0,100 g,,false,5,false
+Pani Puri Masala,PKG-0096,spices-masalas,Generic,Pani Puri Masala. Quality grocery product for everyday household use.,4000,0,100 g,,false,5,false
+Chicken Masala,PKG-0097,spices-masalas,Generic,Chicken Masala. Quality grocery product for everyday household use.,5000,0,100 g,,false,5,false
+Meat Masala,PKG-0098,spices-masalas,Generic,Meat Masala. Quality grocery product for everyday household use.,5500,0,100 g,,false,5,false
+Kasuri Methi,PKG-0099,spices-masalas,Generic,Kasuri Methi. Quality grocery product for everyday household use.,4000,0,100 g,,false,5,false
+Black Salt,PKG-0100,spices-masalas,Generic,Black Salt. Quality grocery product for everyday household use.,2000,0,100 g,,false,5,false
+Rock Salt,PKG-0101,spices-masalas,Generic,Rock Salt. Quality grocery product for everyday household use.,2500,0,100 g,,false,5,false
+White Sesame Seeds,PKG-0102,spices-masalas,Generic,White Sesame Seeds. Quality grocery product for everyday household use.,3500,0,100 g,,false,5,false
+Nigella Seeds,PKG-0103,spices-masalas,Generic,Nigella Seeds. Quality grocery product for everyday household use.,4500,0,100 g,,false,5,false
+Carom Seeds,PKG-0104,spices-masalas,Generic,Carom Seeds. Quality grocery product for everyday household use.,3000,0,100 g,,false,5,false
+Star Anise,PKG-0105,spices-masalas,Generic,Star Anise. Quality grocery product for everyday household use.,6000,0,100 g,,false,5,false
+Aloo Bhujia,PKG-0161,snacks-namkeen,Generic,Aloo Bhujia. Quality grocery product for everyday household use.,5500,0,200 g,,false,5,false
+Khatta Meetha Namkeen,PKG-0162,snacks-namkeen,Generic,Khatta Meetha Namkeen. Quality grocery product for everyday household use.,5500,0,200 g,,false,5,false
+Moong Dal Namkeen,PKG-0163,snacks-namkeen,Generic,Moong Dal Namkeen. Quality grocery product for everyday household use.,5000,0,200 g,,false,5,false
+Chana Jor Garam,PKG-0164,snacks-namkeen,Generic,Chana Jor Garam. Quality grocery product for everyday household use.,4500,0,200 g,,false,5,false
+Masala Peanuts,PKG-0165,snacks-namkeen,Generic,Masala Peanuts. Quality grocery product for everyday household use.,5500,0,200 g,,false,5,false
+Salted Peanuts,PKG-0166,snacks-namkeen,Generic,Salted Peanuts. Quality grocery product for everyday household use.,5000,0,200 g,,false,5,false
+Mixture Namkeen,PKG-0167,snacks-namkeen,Generic,Mixture Namkeen. Quality grocery product for everyday household use.,6000,0,200 g,,false,5,false
+Sev,PKG-0168,snacks-namkeen,Generic,Sev. Quality grocery product for everyday household use.,4500,0,200 g,,false,5,false
+Bikaneri Bhujia,PKG-0169,snacks-namkeen,Generic,Bikaneri Bhujia. Quality grocery product for everyday household use.,6000,0,200 g,,false,5,false
+Banana Chips,PKG-0170,snacks-namkeen,Generic,Banana Chips. Quality grocery product for everyday household use.,6500,0,200 g,,false,5,false
+Potato Chips Salted,PKG-0171,snacks-namkeen,Generic,Potato Chips Salted. Quality grocery product for everyday household use.,3000,0,200 g,,false,5,false
+Potato Chips Masala,PKG-0172,snacks-namkeen,Generic,Potato Chips Masala. Quality grocery product for everyday household use.,3000,0,200 g,,false,5,false
+Nachos,PKG-0173,snacks-namkeen,Generic,Nachos. Quality grocery product for everyday household use.,5500,0,200 g,,false,5,false
+Popcorn Kernels,PKG-0174,snacks-namkeen,Generic,Popcorn Kernels. Quality grocery product for everyday household use.,8000,0,200 g,,false,5,false
+Ready Popcorn,PKG-0175,snacks-namkeen,Generic,Ready Popcorn. Quality grocery product for everyday household use.,4500,0,200 g,,false,5,false
+Khakhra,PKG-0176,snacks-namkeen,Generic,Khakhra. Quality grocery product for everyday household use.,7000,0,200 g,,false,5,false
+Mathri,PKG-0177,snacks-namkeen,Generic,Mathri. Quality grocery product for everyday household use.,6500,0,200 g,,false,5,false
+Papad,PKG-0178,snacks-namkeen,Generic,Papad. Quality grocery product for everyday household use.,5500,0,200 g,,false,5,false
+Roasted Chana,PKG-0179,snacks-namkeen,Generic,Roasted Chana. Quality grocery product for everyday household use.,4500,0,200 g,,false,5,false
+Makhana,PKG-0180,snacks-namkeen,Generic,Makhana. Quality grocery product for everyday household use.,15000,0,200 g,,false,5,false
+Murukku,PKG-0181,snacks-namkeen,Generic,Murukku. Quality grocery product for everyday household use.,6500,0,200 g,,false,5,false
+Chakli,PKG-0182,snacks-namkeen,Generic,Chakli. Quality grocery product for everyday household use.,7000,0,200 g,,false,5,false
+Nylon Sev,PKG-0183,snacks-namkeen,Generic,Nylon Sev. Quality grocery product for everyday household use.,4500,0,200 g,,false,5,false
+Diet Chiwda,PKG-0184,snacks-namkeen,Generic,Diet Chiwda. Quality grocery product for everyday household use.,6500,0,200 g,,false,5,false
+Trail Mix,PKG-0185,snacks-namkeen,Generic,Trail Mix. Quality grocery product for everyday household use.,18000,0,200 g,,false,5,false
+Almonds,PKG-0246,dry-fruits-nuts,Generic,Almonds. Quality grocery product for everyday household use.,26000,0,250 g,,false,5,false
+Cashews,PKG-0247,dry-fruits-nuts,Generic,Cashews. Quality grocery product for everyday household use.,25000,0,250 g,,false,5,false
+Raisins,PKG-0248,dry-fruits-nuts,Generic,Raisins. Quality grocery product for everyday household use.,11000,0,250 g,,false,5,false
+Black Raisins,PKG-0249,dry-fruits-nuts,Generic,Black Raisins. Quality grocery product for everyday household use.,15000,0,250 g,,false,5,false
+Pistachios,PKG-0250,dry-fruits-nuts,Generic,Pistachios. Quality grocery product for everyday household use.,32000,0,250 g,,false,5,false
+Walnuts,PKG-0251,dry-fruits-nuts,Generic,Walnuts. Quality grocery product for everyday household use.,28000,0,250 g,,false,5,false
+Dates Seedless,PKG-0252,dry-fruits-nuts,Generic,Dates Seedless. Quality grocery product for everyday household use.,13000,0,250 g,,false,5,false
+Anjeer Dried,PKG-0253,dry-fruits-nuts,Generic,Anjeer Dried. Quality grocery product for everyday household use.,30000,0,250 g,,false,5,false
+Apricots Dried,PKG-0254,dry-fruits-nuts,Generic,Apricots Dried. Quality grocery product for everyday household use.,22000,0,250 g,,false,5,false
+Prunes,PKG-0255,dry-fruits-nuts,Generic,Prunes. Quality grocery product for everyday household use.,24000,0,250 g,,false,5,false
+Mixed Dry Fruits,PKG-0256,dry-fruits-nuts,Generic,Mixed Dry Fruits. Quality grocery product for everyday household use.,28000,0,250 g,,false,5,false
+Roasted Almonds,PKG-0257,dry-fruits-nuts,Generic,Roasted Almonds. Quality grocery product for everyday household use.,29000,0,250 g,,false,5,false
+Salted Cashews,PKG-0258,dry-fruits-nuts,Generic,Salted Cashews. Quality grocery product for everyday household use.,27000,0,250 g,,false,5,false
+Pumpkin Seeds,PKG-0259,dry-fruits-nuts,Generic,Pumpkin Seeds. Quality grocery product for everyday household use.,12000,0,250 g,,false,5,false
+Sunflower Seeds,PKG-0260,dry-fruits-nuts,Generic,Sunflower Seeds. Quality grocery product for everyday household use.,9000,0,250 g,,false,5,false
+Chia Seeds,PKG-0261,dry-fruits-nuts,Generic,Chia Seeds. Quality grocery product for everyday household use.,11000,0,250 g,,false,5,false
+Flax Seeds,PKG-0262,dry-fruits-nuts,Generic,Flax Seeds. Quality grocery product for everyday household use.,5500,0,250 g,,false,5,false
+Watermelon Seeds,PKG-0263,dry-fruits-nuts,Generic,Watermelon Seeds. Quality grocery product for everyday household use.,13000,0,250 g,,false,5,false
+Pine Nuts,PKG-0264,dry-fruits-nuts,Generic,Pine Nuts. Quality grocery product for everyday household use.,65000,0,250 g,,false,5,false
+Dry Coconut Slices,PKG-0265,dry-fruits-nuts,Generic,Dry Coconut Slices. Quality grocery product for everyday household use.,10000,0,250 g,,false,5,false
+Potato,PKG-0286,fresh-produce-vegetables,Generic,Potato. Quality grocery product for everyday household use.,3000,0,1 kg,,false,5,false
+Onion,PKG-0287,fresh-produce-vegetables,Generic,Onion. Quality grocery product for everyday household use.,3500,0,1 kg,,false,5,false
+Tomato,PKG-0288,fresh-produce-vegetables,Generic,Tomato. Quality grocery product for everyday household use.,4000,0,1 kg,,false,5,false
+Garlic,PKG-0289,fresh-produce-vegetables,Generic,Garlic. Quality grocery product for everyday household use.,12000,0,1 kg,,false,5,false
+Ginger,PKG-0290,fresh-produce-vegetables,Generic,Ginger. Quality grocery product for everyday household use.,10000,0,1 kg,,false,5,false
+Green Chilli,PKG-0291,fresh-produce-vegetables,Generic,Green Chilli. Quality grocery product for everyday household use.,6000,0,1 kg,,false,5,false
+Coriander Leaves,PKG-0292,fresh-produce-vegetables,Generic,Coriander Leaves. Quality grocery product for everyday household use.,2000,0,1 kg,,false,5,false
+Mint Leaves,PKG-0293,fresh-produce-vegetables,Generic,Mint Leaves. Quality grocery product for everyday household use.,2000,0,1 kg,,false,5,false
+Lemon,PKG-0294,fresh-produce-vegetables,Generic,Lemon. Quality grocery product for everyday household use.,6000,0,1 kg,,false,5,false
+Cucumber,PKG-0295,fresh-produce-vegetables,Generic,Cucumber. Quality grocery product for everyday household use.,4000,0,1 kg,,false,5,false
+Carrot,PKG-0296,fresh-produce-vegetables,Generic,Carrot. Quality grocery product for everyday household use.,5000,0,1 kg,,false,5,false
+Cauliflower,PKG-0297,fresh-produce-vegetables,Generic,Cauliflower. Quality grocery product for everyday household use.,4500,0,1 kg,,false,5,false
+Cabbage,PKG-0298,fresh-produce-vegetables,Generic,Cabbage. Quality grocery product for everyday household use.,3500,0,1 kg,,false,5,false
+Brinjal,PKG-0299,fresh-produce-vegetables,Generic,Brinjal. Quality grocery product for everyday household use.,4500,0,1 kg,,false,5,false
+Lady Finger,PKG-0300,fresh-produce-vegetables,Generic,Lady Finger. Quality grocery product for everyday household use.,5000,0,1 kg,,false,5,false
+Bottle Gourd,PKG-0301,fresh-produce-vegetables,Generic,Bottle Gourd. Quality grocery product for everyday household use.,3500,0,1 kg,,false,5,false
+Bitter Gourd,PKG-0302,fresh-produce-vegetables,Generic,Bitter Gourd. Quality grocery product for everyday household use.,5500,0,1 kg,,false,5,false
+Ridge Gourd,PKG-0303,fresh-produce-vegetables,Generic,Ridge Gourd. Quality grocery product for everyday household use.,5500,0,1 kg,,false,5,false
+Pumpkin,PKG-0304,fresh-produce-vegetables,Generic,Pumpkin. Quality grocery product for everyday household use.,3500,0,1 kg,,false,5,false
+Spinach,PKG-0305,fresh-produce-vegetables,Generic,Spinach. Quality grocery product for everyday household use.,3000,0,1 kg,,false,5,false
+Fenugreek Leaves,PKG-0306,fresh-produce-vegetables,Generic,Fenugreek Leaves. Quality grocery product for everyday household use.,3000,0,1 kg,,false,5,false
+Green Peas Fresh,PKG-0307,fresh-produce-vegetables,Generic,Green Peas Fresh. Quality grocery product for everyday household use.,8000,0,1 kg,,false,5,false
+Capsicum Green,PKG-0308,fresh-produce-vegetables,Generic,Capsicum Green. Quality grocery product for everyday household use.,7000,0,1 kg,,false,5,false
+Capsicum Red,PKG-0309,fresh-produce-vegetables,Generic,Capsicum Red. Quality grocery product for everyday household use.,16000,0,1 kg,,false,5,false
+Broccoli,PKG-0310,fresh-produce-vegetables,Generic,Broccoli. Quality grocery product for everyday household use.,12000,0,1 kg,,false,5,false
+Beetroot,PKG-0311,fresh-produce-vegetables,Generic,Beetroot. Quality grocery product for everyday household use.,4500,0,1 kg,,false,5,false
+Radish,PKG-0312,fresh-produce-vegetables,Generic,Radish. Quality grocery product for everyday household use.,3000,0,1 kg,,false,5,false
+Sweet Potato,PKG-0313,fresh-produce-vegetables,Generic,Sweet Potato. Quality grocery product for everyday household use.,4500,0,1 kg,,false,5,false
+Drumstick,PKG-0314,fresh-produce-vegetables,Generic,Drumstick. Quality grocery product for everyday household use.,8000,0,1 kg,,false,5,false
+French Beans,PKG-0315,fresh-produce-vegetables,Generic,French Beans. Quality grocery product for everyday household use.,7000,0,1 kg,,false,5,false
+Banana,PKG-0316,fresh-produce-fruits,Generic,Banana. Quality grocery product for everyday household use.,5000,0,1 kg,,false,5,false
+Apple Red,PKG-0317,fresh-produce-fruits,Generic,Apple Red. Quality grocery product for everyday household use.,18000,0,1 kg,,false,5,false
+Apple Green,PKG-0318,fresh-produce-fruits,Generic,Apple Green. Quality grocery product for everyday household use.,22000,0,1 kg,,false,5,false
+Orange,PKG-0319,fresh-produce-fruits,Generic,Orange. Quality grocery product for everyday household use.,8000,0,1 kg,,false,5,false
+Sweet Lime Mosambi,PKG-0320,fresh-produce-fruits,Generic,Sweet Lime Mosambi. Quality grocery product for everyday household use.,7000,0,1 kg,,false,5,false
+Mango Seasonal,PKG-0321,fresh-produce-fruits,Generic,Mango Seasonal. Quality grocery product for everyday household use.,10000,0,1 kg,,false,5,false
+Papaya,PKG-0322,fresh-produce-fruits,Generic,Papaya. Quality grocery product for everyday household use.,4500,0,1 kg,,false,5,false
+Pomegranate,PKG-0323,fresh-produce-fruits,Generic,Pomegranate. Quality grocery product for everyday household use.,16000,0,1 kg,,false,5,false
+Guava,PKG-0324,fresh-produce-fruits,Generic,Guava. Quality grocery product for everyday household use.,7000,0,1 kg,,false,5,false
+Watermelon,PKG-0325,fresh-produce-fruits,Generic,Watermelon. Quality grocery product for everyday household use.,3500,0,1 kg,,false,5,false
+Muskmelon,PKG-0326,fresh-produce-fruits,Generic,Muskmelon. Quality grocery product for everyday household use.,4500,0,1 kg,,false,5,false
+Grapes Green,PKG-0327,fresh-produce-fruits,Generic,Grapes Green. Quality grocery product for everyday household use.,10000,0,1 kg,,false,5,false
+Grapes Black,PKG-0328,fresh-produce-fruits,Generic,Grapes Black. Quality grocery product for everyday household use.,13000,0,1 kg,,false,5,false
+Pineapple,PKG-0329,fresh-produce-fruits,Generic,Pineapple. Quality grocery product for everyday household use.,6000,0,1 kg,,false,5,false
+Pear,PKG-0330,fresh-produce-fruits,Generic,Pear. Quality grocery product for everyday household use.,14000,0,1 kg,,false,5,false
+Kiwi,PKG-0331,fresh-produce-fruits,Generic,Kiwi. Quality grocery product for everyday household use.,25000,0,1 kg,,false,5,false
+Dragon Fruit,PKG-0332,fresh-produce-fruits,Generic,Dragon Fruit. Quality grocery product for everyday household use.,18000,0,1 kg,,false,5,false
+Strawberry,PKG-0333,fresh-produce-fruits,Generic,Strawberry. Quality grocery product for everyday household use.,22000,0,1 kg,,false,5,false
+Coconut Tender,PKG-0334,fresh-produce-fruits,Generic,Coconut Tender. Quality grocery product for everyday household use.,4500,0,1 kg,,false,5,false
+Coconut Dry,PKG-0335,fresh-produce-fruits,Generic,Coconut Dry. Quality grocery product for everyday household use.,3500,0,1 kg,,false,5,false

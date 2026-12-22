@@ -6,6 +6,7 @@ import { API_BASE } from '@/lib/api';
 export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const isRegister = mode === 'register';
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,10 +39,21 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           body: JSON.stringify(parsed.data),
         },
       );
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
       if (!response.ok) {
+        const fieldErrors =
+          result && typeof result === 'object' && 'fieldErrors' in result && result.fieldErrors
+            ? Object.values(result.fieldErrors as Record<string, string[] | undefined>)
+                .flat()
+                .find((msg): msg is string => typeof msg === 'string' && msg.length > 0)
+            : undefined;
         setMessage(
-          typeof result.message === 'string' ? result.message : 'We could not complete sign in.',
+          fieldErrors ??
+            (result && typeof result.message === 'string'
+              ? result.message
+              : isRegister
+                ? 'We could not create your account.'
+                : 'Invalid email/phone or password.'),
         );
         return;
       }
@@ -113,15 +125,38 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           </>
         )}
         <label htmlFor="password">Password</label>
-        <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete={isRegister ? 'new-password' : 'current-password'}
-          required
-          minLength={isRegister ? 10 : 1}
-          placeholder={isRegister ? 'At least 10 characters' : 'Your password'}
-        />
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <input
+            id="password"
+            name="password"
+            type={showPassword ? 'text' : 'password'}
+            autoComplete={isRegister ? 'new-password' : 'current-password'}
+            required
+            minLength={isRegister ? 10 : 1}
+            placeholder={isRegister ? 'At least 10 characters' : 'Your password'}
+            style={{ flex: 1 }}
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword((v) => !v)}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            style={{
+              width: 'auto',
+              marginTop: 0,
+              padding: '10px 14px',
+              background: '#eef3ec',
+              color: '#15271d',
+              border: '1px solid #dce4dc',
+            }}
+          >
+            {showPassword ? 'Hide' : 'Show'}
+          </button>
+        </div>
+        {!isRegister && (
+          <p className="hint" style={{ marginTop: 6, marginBottom: 4 }}>
+            <Link href="/help">Forgot password? Get store assistance</Link>
+          </p>
+        )}
         <button disabled={busy}>
           {busy ? 'Please wait…' : isRegister ? 'Create account' : 'Sign in'}
         </button>
@@ -130,12 +165,14 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
             {message}
           </p>
         )}
-        <p className="hint">
-          {isRegister ? 'Already have an account? ' : 'New to PK Groceries? '}
-          <Link href={isRegister ? '/login' : '/register'}>
-            {isRegister ? 'Sign in' : 'Create an account'}
+        <div className="auth-switch">
+          <p className="hint" style={{ margin: '16px 0 8px' }}>
+            {isRegister ? 'Already have an account?' : 'New to PK Groceries?'}
+          </p>
+          <Link className="auth-switch-btn" href={isRegister ? '/login' : '/register'}>
+            {isRegister ? 'Sign in to existing account' : 'Create an account'}
           </Link>
-        </p>
+        </div>
       </form>
     </main>
   );

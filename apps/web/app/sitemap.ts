@@ -4,12 +4,24 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 const apiUrl = process.env.API_URL ?? 'http://localhost:4000';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes = ['', '/categories', '/search', '/about', '/contact', '/policies'].map(
-    (path) => ({
-      url: `${siteUrl}${path}`,
-      lastModified: new Date(),
-    }),
-  );
+  const staticRoutes = [
+    '',
+    '/categories',
+    '/search',
+    '/offers',
+    '/store-info',
+    '/help',
+    '/about',
+    '/contact',
+    '/policies',
+    '/privacy',
+    '/terms',
+    '/shipping-policy',
+    '/refund-policy',
+  ].map((path) => ({
+    url: `${siteUrl}${path}`,
+    lastModified: new Date(),
+  }));
 
   try {
     const res = await fetch(`${apiUrl}/api/v1/products?pageSize=50`, {

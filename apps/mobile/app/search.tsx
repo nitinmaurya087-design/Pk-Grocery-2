@@ -1,112 +1,215 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { apiRequest, getToken } from '../lib/api';
-type Product = {
-  id: string;
-  slug: string;
-  name: string;
-  pricePaise: number;
-  unitLabel: string;
-  stockQty: number;
-  isDemo: boolean;
-};
+import { useCart } from '../lib/cart-context';
+import { Colors, Radii, Spacing } from '../lib/theme';
+import type { Product } from '../lib/types';
+import { ProductCard } from '../components/ProductCard';
+import { EmptyStateView, ErrorStateView, LoadingView } from '../components/StateViews';
+
+const SORTS = [
+  { key: 'popular', label: 'Popular' },
+  { key: 'price_asc', label: 'Price: Low-High' },
+  { key: 'price_desc', label: 'Price: High-Low' },
+  { key: 'newest', label: 'Newest' },
+] as const;
+
 export default function SearchScreen() {
-  const params = useLocalSearchParams<{ categoryId?: string }>();
   const router = useRouter();
-  const [query, setQuery] = useState('');
-  const [items, setItems] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(false);
+  const insets = useSafeAreaInsets();
+  const params = useLocalSearchParams<{ q?: string; categoryId?: string; title?: string; sort?: string }>();
+  const { getProductQuantity, addToCart, setItemQuantity } = useCart();
+
+  const [query, setQuery] = useState(params.q ?? '');
+  const [sort, setSort] = useState<string>(params.sort ?? 'popular');
+  const [inStockOnly, setInStockOnly] = useState(false);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState('');
-  async function search(q = query) {
-    setLoading(true);
-    setError('');
-    try {
-      const qs = new URLSearchParams({
-        pageSize: '50',
-        ...(q ? { q } : {}),
-        ...(params.categoryId ? { categoryId: params.categoryId } : {}),
-      });
-      const result = await apiRequest<{ items: Product[] }>(`/v1/products?${qs}`);
-      setItems(result.items);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not load products.');
-    } finally {
-      setLoading(false);
-    }
-  }
+  const [notice, setNotice] = useState('');
+
+  const fetchProducts = useCallback(
+    async (targetPage = 1, append = false) => {
+      if (append) setLoadingMore(true);
+      else setLoading(true);
+      setError('');
+      try {
+        const qs = new URLSearchParams();
+        if (query.trim()) qs.set('q', query.trim());
+        if (params.categoryId) qs.set('categoryId', params.categoryId);
+        if (sort) qs.set('sort', sort);
+        if (inStockOnly) qs.set('inStock', 'true');
+        qs.set('page', String(targetPage));
+        qs.set('pageSize', '20');
+
+        const res = await apiRequest<{ items: Product[]; total: number }>(
+          `/v1/products?${qs.toString()}`,
+        );
+        setTotal(res.total);
+        setPage(targetPage);
+        setProducts((prev) => (append ? [...prev, ...res.items] : res.items));
+      } catch (e) {
+        setError(e instanceof Error ? e.message : 'Unable to load products.');
+      } finally {
+        setLoading(false);
+        setLoadingMore(false);
+      }
+    },
+    [inStockOnly, params.categoryId, query, sort],
+  );
+
   useEffect(() => {
-    void search('');
-  }, [params.categoryId]);
-  async function add(p: Product) {
+    void fetchProducts(1, false);
+  }, [fetchProducts]);
+
+  async function handleAdd(product: Product) {
+    setNotice('');
     if (!(await getToken())) {
       router.push('/auth/login');
       return;
     }
     try {
-      await apiRequest(
-        '/v1/cart/items',
-        { method: 'POST', body: JSON.stringify({ productId: p.id, quantity: 1 }) },
-        true,
-      );
-      setError(`${p.name} added to cart.`);
+      await addToCart(product.id, 1);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not add to cart.');
+      setNotice(e instanceof Error ? e.message : 'Could not add item to cart.');
     }
   }
+
+  async function handleChangeQty(product: Product, nextQty: number) {
+    setNotice('');
+    try {
+      await setItemQuantity(product.id, nextQty);
+    } catch (e) {
+      setNotice(e instanceof Error ? e.message : 'Could not update quantity.');
+    }
+  }
+
   return (
-    <View style={s.page}>
-      <Text style={s.title}>{params.categoryId ? 'Category products' : 'Search groceries'}</Text>
-      <View style={s.searchRow}>
-        <TextInput
-          style={s.input}
-          value={query}
-          onChangeText={setQuery}
-          onSubmitEditing={() => search()}
-          placeholder="Search by product name"
-        />
-        <Pressable style={s.button} onPress={() => search()}>
-          <Text style={s.buttonText}>Search</Text>
-        </Pressable>
+    <View style={styles.screen}>
+      <View style={[styles.header, { paddingTop: Math.max(insets.top, 12) + 4 }]}>
+        <View style={styles.searchRow}>
+          <Pressable
+            onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
+            style={styles.backBtn}
+            hitSlop={8}
+          >
+            <Ionicons name="arrow-back" size={20} color={Colors.text} />
+          </Pressable>
+          <View style={styles.searchBox}>
+            <Ionicons name="search" size={17} color={Colors.textMuted} />
+            <TextInput
+              value={query}
+              onChangeText={setQuery}
+              onSubmitEditing={() => void fetchProducts(1, false)}
+              returnKeyType="search"
+              placeholder={params.title ? `Search in ${params.title}...` : 'Search groceries...'}
+              placeholderTextColor={Colors.textMuted}
+              style={styles.searchInput}
+            />
+            {query.length > 0 ? (
+              <Pressable onPress={() => setQuery('')} hitSlop={8}>
+                <Ionicons name="close-circle" size={17} color={Colors.textMuted} />
+              </Pressable>
+            ) : null}
+          </View>
+        </View>
+
+        {params.title ? (
+          <Text style={styles.categoryHeading} numberOfLines={1}>
+            {params.title} ({total})
+          </Text>
+        ) : null}
+
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.chipsRow}
+        >
+          <Pressable
+            style={[styles.chip, inStockOnly && styles.chipActive]}
+            onPress={() => setInStockOnly((v) => !v)}
+          >
+            <Text style={[styles.chipText, inStockOnly && styles.chipTextActive]}>In Stock</Text>
+          </Pressable>
+
+          {SORTS.map((item) => {
+            const active = sort === item.key;
+            return (
+              <Pressable
+                key={item.key}
+                style={[styles.chip, active && styles.chipActive]}
+                onPress={() => setSort(item.key)}
+              >
+                <Text style={[styles.chipText, active && styles.chipTextActive]}>{item.label}</Text>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
       </View>
-      {error && (
-        <Text accessibilityRole="alert" style={s.error}>
-          {error}
-        </Text>
-      )}
+
+      {notice ? (
+        <View style={styles.noticeBanner}>
+          <Text style={styles.noticeText}>{notice}</Text>
+        </View>
+      ) : null}
+
       {loading ? (
-        <ActivityIndicator color="#18683c" />
+        <LoadingView message="Searching catalogue..." />
+      ) : error ? (
+        <ErrorStateView message={error} onRetry={() => void fetchProducts(1, false)} />
+      ) : products.length === 0 ? (
+        <EmptyStateView
+          icon="search-outline"
+          title="No products found"
+          message="Try another keyword or clear your filters to browse more items."
+          actionLabel="Browse Categories"
+          onAction={() => router.replace('/(tabs)/categories')}
+        />
       ) : (
         <FlatList
-          data={items}
-          keyExtractor={(p) => p.id}
-          ListEmptyComponent={<Text style={s.body}>No matching products.</Text>}
-          renderItem={({ item: p }) => (
-            <View style={s.card}>
-              <Text style={s.name}>{p.name}</Text>
-              <Text style={s.body}>
-                ₹{(p.pricePaise / 100).toFixed(2)} · {p.unitLabel} {p.isDemo ? '· DEMO' : ''}
-              </Text>
-              <Pressable onPress={() => router.push(`/products/${p.slug}`)}>
-                <Text style={s.link}>View details</Text>
-              </Pressable>
-              <Pressable
-                disabled={p.isDemo || p.stockQty < 1}
-                style={[s.button, (p.isDemo || p.stockQty < 1) && s.disabled]}
-                onPress={() => add(p)}
-              >
-                <Text style={s.buttonText}>
-                  {p.isDemo ? 'Demo · unavailable' : p.stockQty < 1 ? 'Unavailable' : 'Add to cart'}
-                </Text>
-              </Pressable>
+          data={products}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          columnWrapperStyle={styles.gridRow}
+          contentContainerStyle={styles.gridContent}
+          initialNumToRender={10}
+          windowSize={5}
+          removeClippedSubviews
+          onEndReached={() => {
+            if (!loadingMore && products.length < total) {
+              void fetchProducts(page + 1, true);
+            }
+          }}
+          onEndReachedThreshold={0.4}
+          ListFooterComponent={
+            loadingMore ? (
+              <ActivityIndicator color={Colors.primary} style={{ marginVertical: 16 }} />
+            ) : undefined
+          }
+          renderItem={({ item }) => (
+            <View style={styles.gridItem}>
+              <ProductCard
+                product={item}
+                quantityInCart={getProductQuantity(item.id)}
+                onPress={() => router.push(`/products/${encodeURIComponent(item.slug)}`)}
+                onAdd={() => handleAdd(item)}
+                onChangeQuantity={(qty) => handleChangeQty(item, qty)}
+              />
             </View>
           )}
         />
@@ -114,30 +217,100 @@ export default function SearchScreen() {
     </View>
   );
 }
-const s = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#f7f8f3', padding: 18, paddingTop: 30 },
-  title: { fontSize: 24, fontWeight: '800', color: '#15271d', marginBottom: 12 },
-  searchRow: { flexDirection: 'row', gap: 8, marginBottom: 12 },
-  input: {
+
+const styles = StyleSheet.create({
+  screen: {
     flex: 1,
-    backgroundColor: 'white',
-    borderWidth: 1,
-    borderColor: '#dce4dc',
-    borderRadius: 10,
-    padding: 11,
+    backgroundColor: Colors.bg,
   },
-  card: { backgroundColor: 'white', padding: 15, borderRadius: 12, marginVertical: 6 },
-  name: { fontWeight: '700', color: '#15271d', fontSize: 16 },
-  body: { color: '#68766d', marginTop: 6 },
-  link: { color: '#18683c', fontWeight: '700', marginTop: 10 },
-  button: {
-    backgroundColor: '#18683c',
-    padding: 11,
-    borderRadius: 9,
+  header: {
+    backgroundColor: Colors.surface,
+    paddingHorizontal: Spacing.lg,
+    paddingBottom: Spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+    gap: Spacing.sm,
+  },
+  searchRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 9,
+    gap: Spacing.sm,
   },
-  buttonText: { color: 'white', fontWeight: '700' },
-  disabled: { backgroundColor: '#8d998f' },
-  error: { color: '#994b27', marginVertical: 8 },
+  backBtn: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: Colors.surfaceAlt,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  searchBox: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.surfaceAlt,
+    borderRadius: Radii.md,
+    paddingHorizontal: Spacing.md,
+    height: 42,
+    gap: Spacing.sm,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 14,
+    color: Colors.text,
+    paddingVertical: 0,
+  },
+  categoryHeading: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: Colors.text,
+  },
+  chipsRow: {
+    gap: Spacing.sm,
+    paddingVertical: 2,
+  },
+  chip: {
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: Radii.pill,
+    backgroundColor: Colors.surfaceAlt,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  chipActive: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
+  },
+  chipText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: Colors.textSecondary,
+  },
+  chipTextActive: {
+    color: Colors.white,
+  },
+  noticeBanner: {
+    backgroundColor: Colors.dangerBg,
+    padding: Spacing.sm,
+    paddingHorizontal: Spacing.lg,
+  },
+  noticeText: {
+    color: Colors.danger,
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  gridContent: {
+    padding: Spacing.lg,
+    gap: Spacing.md,
+    paddingBottom: Spacing.xxxl,
+  },
+  gridRow: {
+    gap: Spacing.md,
+  },
+  gridItem: {
+    flex: 1,
+    maxWidth: '50%',
+  },
 });

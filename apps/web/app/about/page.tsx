@@ -12,7 +12,10 @@ export default function About() {
         please call to confirm current availability.
       </p>
       <p>
-        Phone: <a href="tel:+919780419971">+91 97804 19971</a>
+        Phone: <a href="tel:+918317010462">+91 8317010462</a>
+      </p>
+      <p>
+        Email: <a href="mailto:nitinmaurya087@gmail.com">nitinmaurya087@gmail.com</a>
       </p>
     </main>
   );

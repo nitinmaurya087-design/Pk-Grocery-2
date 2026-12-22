@@ -1,9 +1,11 @@
 'use client';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { useCallback, useEffect, useState } from 'react';
 import { apiRequest } from '@/lib/api';
+
 const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
+
 type Order = {
   id: string;
   orderNumber: string;
@@ -12,14 +14,19 @@ type Order = {
   paymentMethod: string;
   totalPaise: number;
   deliveryPaise: number;
+  refundedPaise?: number;
   items: Array<{ id: string; productName: string; quantity: number; lineTotalPaise: number }>;
   events: Array<{ id: string; status: string; note: string | null; createdAt: string }>;
 };
+
 export default function OrderDetail() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
   const [order, setOrder] = useState<Order | null>(null);
   const [error, setError] = useState('');
-  useEffect(() => {
+  const [busy, setBusy] = useState(false);
+
+  const loadOrder = useCallback(() => {
     apiRequest<Order>(`/v1/orders/${encodeURIComponent(params.id)}`, {}, true)
       .then((value) => {
         if (!value) {
@@ -30,6 +37,44 @@ export default function OrderDetail() {
       })
       .catch((e) => setError(e instanceof Error ? e.message : 'Order status could not be loaded.'));
   }, [params.id]);
+
+  useEffect(() => {
+    loadOrder();
+  }, [loadOrder]);
+
+  async function cancelOrder() {
+    if (!order || busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      await apiRequest(`/v1/orders/${encodeURIComponent(order.id)}/cancel`, { method: 'POST' }, true);
+      loadOrder();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Order could not be cancelled.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function reorder() {
+    if (!order || busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      await apiRequest(`/v1/orders/${encodeURIComponent(order.id)}/reorder`, { method: 'POST' }, true);
+      router.push('/cart');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not reorder items.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const canCancel =
+    order &&
+    (order.status === 'PENDING' || order.status === 'CONFIRMED') &&
+    order.paymentStatus !== 'PAID';
+
   return (
     <main className="wrap section">
       <Link href="/orders">← Your orders</Link>
@@ -46,6 +91,11 @@ export default function OrderDetail() {
             Payment status: {order.paymentStatus}. No payment is marked successful until staff
             verify it.
           </p>
+          {(order.refundedPaise ?? 0) > 0 && (
+            <p className="status" style={{ display: 'inline-block', marginBottom: 12 }}>
+              Refunded: ₹{((order.refundedPaise ?? 0) / 100).toFixed(2)}
+            </p>
+          )}
           <section className="panel">
             <h2>Status: {order.status.replaceAll('_', ' ')}</h2>
             <h3>Items</h3>
@@ -59,15 +109,29 @@ export default function OrderDetail() {
             <p>
               Total: <strong>₹{(order.totalPaise / 100).toFixed(2)}</strong>
             </p>
-            <p style={{ marginTop: 10 }}>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 14 }}>
               <a
+                className="cta"
                 href={`${API}/api/v1/orders/${encodeURIComponent(order.id)}/invoice.pdf`}
                 target="_blank"
                 rel="noreferrer"
               >
-                Download invoice (PDF)
+                Download NON-GST Invoice (PDF)
               </a>
-            </p>
+              <button type="button" disabled={busy} onClick={() => void reorder()}>
+                {busy ? 'Please wait…' : 'Reorder Items'}
+              </button>
+              {canCancel && (
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void cancelOrder()}
+                  style={{ background: '#fef2f2', color: '#b91c1c', borderColor: '#fecaca' }}
+                >
+                  Cancel Order
+                </button>
+              )}
+            </div>
           </section>
           <section className="panel" style={{ marginTop: 14 }}>
             <h2>Order updates</h2>

@@ -8,9 +8,11 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { Link, useRouter } from 'expo-router';
+import { Link, useRouter, type Href } from 'expo-router';
 import { apiRequest, getToken } from '../lib/api';
+import { useCart } from '../lib/cart-context';
 import { clearPendingCheckoutKey, getPendingCheckoutKey } from '../lib/checkout-idempotency';
+import { ScreenHeader } from '../components/ScreenHeader';
 type Address = {
   id: string;
   label: string;
@@ -43,6 +45,7 @@ type Config = {
 type Fulfilment = 'PICKUP' | 'DELIVERY' | 'UPI_MANUAL';
 export default function CheckoutScreen() {
   const router = useRouter();
+  const { refreshCart } = useCart();
   const [cart, setCart] = useState<Cart | null>(null);
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [config, setConfig] = useState<Config | null>(null);
@@ -142,7 +145,12 @@ export default function CheckoutScreen() {
             .map(({ product, quantity }) => ({ productId: product.id, quantity }))
             .sort((left, right) => left.productId.localeCompare(right.productId)) ?? [],
       });
-      const order = await apiRequest<{ id: string }>(
+      const order = await apiRequest<{
+        id: string;
+        orderNumber: string;
+        totalPaise: number;
+        paymentMethod: string;
+      }>(
         '/v1/orders',
         {
           method: 'POST',
@@ -152,7 +160,10 @@ export default function CheckoutScreen() {
         true,
       );
       await clearPendingCheckoutKey();
-      router.replace(`/orders/${order.id}`);
+      await refreshCart();
+      router.replace(
+        `/order-success?orderId=${encodeURIComponent(order.id)}&orderNumber=${encodeURIComponent(order.orderNumber)}&totalPaise=${order.totalPaise}&paymentMethod=${encodeURIComponent(order.paymentMethod)}` as Href,
+      );
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Order could not be placed.');
     } finally {
@@ -174,12 +185,13 @@ export default function CheckoutScreen() {
       </View>
     );
   return (
-    <ScrollView style={s.page} contentContainerStyle={s.content}>
-      <Text style={s.title}>Checkout</Text>
-      <Text style={s.body}>
-        The server verifies product prices, store configuration, address coverage, order minimum and
-        stock before creating the order.
-      </Text>
+    <View style={s.page}>
+      <ScreenHeader title="Checkout" subtitle="Review fulfilment & order summary" />
+      <ScrollView style={s.page} contentContainerStyle={s.content}>
+        <Text style={s.body}>
+          The server verifies product prices, store configuration, address coverage, order minimum and
+          stock before creating the order.
+        </Text>
       <View style={s.card}>
         <Text style={s.heading}>Fulfilment</Text>
         {config.pickupEnabled && (
@@ -205,7 +217,17 @@ export default function CheckoutScreen() {
         )}
         {!config.deliveryEnabled && (
           <Text style={s.note}>
-            Delivery is not enabled for this store. Pickup remains available when configured.
+            Delivery & Cash on Delivery are disabled until the store owner enables delivery.
+          </Text>
+        )}
+        {!config.upiEnabled && (
+          <Text style={s.note}>
+            UPI payments are disabled until a store QR is configured.
+          </Text>
+        )}
+        {!config.razorpayEnabled && (
+          <Text style={s.note}>
+            Online card/Razorpay payments are disabled until configured.
           </Text>
         )}
         {fulfilment === 'DELIVERY' && (
@@ -332,6 +354,7 @@ export default function CheckoutScreen() {
         </Pressable>
       </View>
     </ScrollView>
+    </View>
   );
 }
 function Option({

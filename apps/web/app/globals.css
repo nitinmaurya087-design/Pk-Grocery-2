@@ -342,6 +342,27 @@ input {
   color: #a33a31;
   font-size: 13px;
 }
+.auth-switch {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e8ece6;
+  text-align: center;
+}
+.auth-switch-btn {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid #17683c;
+  border-radius: 9px;
+  color: #17683c;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  background: #f5faf7;
+}
+.auth-switch-btn:hover {
+  background: #e8f5ee;
+}
 .panel {
   background: white;
   border: 1px solid #e8ece6;

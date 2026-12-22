@@ -33,6 +33,11 @@ export class CatalogController {
         imageUrl: true,
         isDemo: true,
         parentId: true,
+        _count: {
+          select: {
+            products: { where: { isActive: true } },
+          },
+        },
       },
     });
   }

@@ -1393,6 +1393,34 @@ test('API integration: registration, admin authorization, categories, stock, car
   );
   assert.equal(duplicateImportRes.response.status, 409);
 
+  // Idempotent upsert by SKU updates existing product without creating a duplicate or increasing stock
+  const upsertImportRes = await request(
+    '/v1/admin/products/import',
+    {
+      method: 'POST',
+      body: JSON.stringify({
+        mode: 'upsert',
+        rows: [
+          {
+            name: `Updated Imported Item ${suffix}`,
+            sku: importSku,
+            categorySlug: `integration-${suffix}`,
+            pricePaise: 2900,
+            comparePaise: 3200,
+            stockQty: 99,
+            unitLabel: '1 kg',
+            isActive: false,
+          },
+        ],
+      }),
+    },
+    adminToken,
+  );
+  assert.equal(upsertImportRes.response.status, 201, JSON.stringify(upsertImportRes.body));
+  assert.equal(upsertImportRes.body?.importedCount, 1);
+  assert.equal(upsertImportRes.body?.createdCount, 0);
+  assert.equal(upsertImportRes.body?.updatedCount, 1);
+
   const invalidImportPrice = await request(
     '/v1/admin/products/import',
     {

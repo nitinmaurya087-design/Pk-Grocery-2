@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AddToCart } from '@/components/add-to-cart';
 import { ProductReviewsAndLists } from '@/components/product-reviews-and-lists';
+import { WebProductCard, type WebProduct } from '@/components/web-product-card';
 type Product = {
   id: string;
   slug: string;
@@ -13,7 +14,7 @@ type Product = {
   stockQty: number;
   imageUrl: string | null;
   isDemo: boolean;
-  category: { name: string; slug: string };
+  category: { id?: string; name: string; slug: string };
   variants?: Array<{ id: string; name: string; sku: string; pricePaise: number; stockQty: number }>;
   images?: Array<{ id: string; url: string; altText: string | null; isPrimary: boolean }>;
 };
@@ -71,6 +72,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   } catch (cause) {
     error = cause instanceof Error ? cause.message : 'Product could not be loaded.';
   }
+  let relatedProducts: WebProduct[] = [];
+  if (product?.category?.id) {
+    try {
+      const relRes = await fetch(
+        `${api}/api/v1/products?categoryId=${encodeURIComponent(product.category.id)}&pageSize=5`,
+        { cache: 'no-store' },
+      );
+      if (relRes.ok) {
+        const relData = (await relRes.json()) as { items?: WebProduct[] };
+        relatedProducts = (relData.items ?? []).filter((p) => p.id !== product?.id).slice(0, 4);
+      }
+    } catch {
+      /* ignore related fetch errors */
+    }
+  }
   if (!product)
     return (
       <main className="wrap section">
@@ -117,7 +133,22 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p>
             <strong>{product.unitLabel}</strong>
           </p>
-          <h2>₹{(product.pricePaise / 100).toFixed(2)}</h2>
+          <h2>
+            ₹{(product.pricePaise / 100).toFixed(2)}
+            {product.comparePaise && product.comparePaise > product.pricePaise && (
+              <span
+                style={{
+                  marginLeft: 10,
+                  fontSize: 15,
+                  color: '#68766d',
+                  textDecoration: 'line-through',
+                  fontWeight: 500,
+                }}
+              >
+                MRP ₹{(product.comparePaise / 100).toFixed(2)}
+              </span>
+            )}
+          </h2>
           {product.isDemo && (
             <p className="demo">Demo product: price and product details are illustrative.</p>
           )}
@@ -149,6 +180,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </div>
       </div>
       <ProductReviewsAndLists productId={product.id} />
+      {relatedProducts.length > 0 && (
+        <section className="section" style={{ marginTop: 32 }}>
+          <div className="sectionhead">
+            <div>
+              <h2>Related products</h2>
+              <p className="sub">More items from {product.category.name}</p>
+            </div>
+          </div>
+          <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
+            {relatedProducts.map((rel) => (
+              <WebProductCard key={rel.id} product={rel} apiBase={api} />
+            ))}
+          </div>
+        </section>
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
